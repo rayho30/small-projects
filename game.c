@@ -1,38 +1,29 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-
 int main() {
-    int number, guess, attempts = 0;
-
-    // Seed the random number generator
+    int user, computer;
     srand(time(0));
+    printf("Rock Paper Scissors Game\n");
+    printf("1. Rock\n2. Paper\n3. Scissors\n");
+    printf("Enter your choice (1-3): ");
+    scanf("%d", &user);
 
-    // Generate a random number between 1 and 100
-    number = rand() % 100 + 1;
+    computer = rand() % 3 + 1;
 
-    printf("=================================\n");
-    printf("     NUMBER GUESSING GAME\n");
-    printf("=================================\n");
-    printf("I have chosen a number between 1 and 100.\n");
-    printf("Try to guess it!\n\n");
+    printf("Computer chose: %d\n", computer);
 
-    do {
-        printf("Enter your guess: ");
-        scanf("%d", &guess);
-
-        attempts++;
-
-        if (guess > number) {
-            printf("Too high! Try again.\n");
-        } else if (guess < number) {
-            printf("Too low! Try again.\n");
-        } else {
-            printf("\nCongratulations! You guessed the number.\n");
-            printf("Total attempts: %d\n", attempts);
-        }
-
-    } while (guess != number);
+    if (user == computer) {
+        printf("It's a Draw!\n");
+    }
+    else if ((user == 1 && computer == 3) ||
+             (user == 2 && computer == 1) ||
+             (user == 3 && computer == 2)) {
+        printf("You Win!\n");
+    }
+    else {
+        printf("Computer Wins!\n");
+    }
 
     return 0;
 }
